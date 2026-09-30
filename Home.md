@@ -37,15 +37,14 @@ themetro deploy --tag prod     # do it
   (binaries for `linux-x64`, `linux-arm64`, `linux-musl-x64`,
   `linux-arm64-musl`, `darwin-arm64`, plus `SHA256SUMS`).
 - **npm** (types only — this is the CLI's `dist`/types, not a live registry
-  install of the mcp package): `npm install -D @satinjeet/the-metro-cli
-  --registry=https://npm.pkg.github.com`, see
+  install of the mcp package): `npm install -D @the-metro/cli`, see
   [Getting Started](Getting-Started#install).
 
 ## Packages, and what's mirrored here
 
 | Package | Version | What | On this mirror? |
 |---|---|---|---|
-| [`@the-metro/cli`](CLI-Commands) | `0.2.5` | The `themetro` binary and the component library | Yes, as `@satinjeet/the-metro-cli` (types + dist only) |
+| [`@the-metro/cli`](CLI-Commands) | `0.2.5` | The `themetro` binary and the component library | Yes, as `@the-metro/cli` (types + dist only) |
 | [`@the-metro/mcp`](MCP-Server) | `0.2.5` | An MCP server over stdio and HTTP — read-only over HTTP, deploy/manage over stdio | No — read [MCP Server](MCP-Server) for what it does, install it from the private source registry if you need it |
 
 They version **independently** in source but are kept in **lockstep** by
