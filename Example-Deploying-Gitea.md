@@ -14,7 +14,7 @@ printf %s 'correct-horse'     | themetro vault set apps.gitea.db.password
 printf %s 'gitea'             | themetro vault set apps.gitea.db.user
 printf %s 'ci'                | themetro vault set registry.user
 printf %s 'registry-token'    | themetro vault set registry.password
-printf %s 'deploy-password'   | themetro vault set hosts.elrond.sshPassword
+printf %s 'deploy-password'   | themetro vault set hosts.vm1.sshPassword
 
 themetro vault types          # -> .metro/vault.d.ts, commit it
 ```
