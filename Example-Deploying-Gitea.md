@@ -32,20 +32,20 @@ registry:
   password: string
   user: string
 hosts:
-  elrond:
+  vm1:
     sshPassword: string
 ```
 
 ## 2. The host
 
-`configs/hosts/elrond.tsx` — its own file, because more than one deployment will
+`configs/hosts/vm1.tsx` — its own file, because more than one deployment will
 use it.
 
 ```tsx
 import { Host, Machine, OS, AptGet } from '@the-metro/cli';
 
 export default (
-  <Host address="elrond" description="debian box, runs gitea + mysql">
+  <Host address="vm1" description="debian box, runs gitea + mysql">
     <Machine arch="amd64" />
     <OS name="debian" version="12" packageManager={new AptGet()} />
   </Host>
@@ -70,7 +70,7 @@ import {
 const { val } = useVault();
 const runtime = new Podman();
 
-function Elrond() {
+function Vm1() {
   onConnected(async ({ connection, install }) => {
     // Per-OS package names: `shadow` is a real Alpine package, while Debian
     // ships that tooling in the pre-installed `passwd`.
@@ -90,14 +90,14 @@ function Elrond() {
   });
 
   return (
-    <Host address="elrond">
+    <Host address="vm1">
       <Machine arch="amd64" />
       <OS name="debian" version="12" packageManager={new AptGet()} />
     </Host>
   );
 }
 
-export default <Elrond />;
+export default <Vm1 />;
 ```
 
 `runtime.login` sends the password on **stdin**, never argv — it would otherwise
@@ -105,14 +105,14 @@ sit in the host's `ps` table.
 
 ## 4. The deployment
 
-`configs/gitea-elrond.deployment.tsx`:
+`configs/gitea-vm1.deployment.tsx`:
 
 ```tsx
 import {
   Deployment, Container, Port, EnvVar, Network, VolumeMount, Volume,
   Podman, SshConnection, useVault,
 } from '@the-metro/cli';
-import elrond from './hosts/elrond.js';
+import vm1 from './hosts/vm1.js';
 
 const { val } = useVault();
 const giteaData = Volume({ path: '/srv/gitea' });
@@ -121,10 +121,10 @@ export default (
   <Deployment
     tags="prod, gitea"
     runtime={new Podman()}
-    host={elrond}
+    host={vm1}
     connectVia={new SshConnection({
       user: 'sfeonix',
-      password: val('hosts.elrond.sshPassword'),
+      password: val('hosts.vm1.sshPassword'),
     })}
   >
     <Container
@@ -166,8 +166,8 @@ Notes on what is happening:
 ```sh
 $ themetro tree configs --tag prod
 configs/  (deployments tagged "prod" - what `deploy --tag prod` would select)
-└─ gitea-elrond.deployment.tsx   prod, gitea
-     elrond · debian 12 · amd64 · sfeonix
+└─ gitea-vm1.deployment.tsx   prod, gitea
+     vm1 · debian 12 · amd64 · sfeonix
      └─ gitea   git.whisker.net/artifacts/gitea:1.26.1   14022:14022, 3000:3000   net lumi_net   persist
 
 tags   gitea x1   prod x1
