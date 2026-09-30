@@ -22,21 +22,15 @@ pins a version instead of latest.
 binary above doesn't need it, so `tsc`/your editor understands the JSX:
 
 ```sh
-npm install -D @satinjeet/the-metro-cli @types/node typescript --registry=https://npm.pkg.github.com
+npm install -D @the-metro/cli @types/node typescript
 ```
 
 `@types/node` is not optional — the tsconfig below lists `"types": ["node"]`,
 and without it `tsc` fails with
 `TS2688: Cannot find type definition file for 'node'`.
 
-Put the registry in `.npmrc`:
-
-```ini
-@satinjeet:registry=https://npm.pkg.github.com
-```
-
 > If you'd rather run from Node instead of the binary, `npm install -g
-> @satinjeet/the-metro-cli` still works and gives you the same `themetro`
+> @the-metro/cli` still works and gives you the same `themetro`
 > command — the binary is the newer, dependency-free option, not a
 > replacement requirement.
 
